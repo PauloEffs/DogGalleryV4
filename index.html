@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria Interativa de Cães</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="header-icon">🐾</div>
+            <h1><span style="font-weight: 300;">Galeria de</span> Cães</h1>
+            <p class="subtitle">Apenas escolha uma raça e divirta-se!</p>
+        </div>
+        <div class="header-wave">
+            <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="var(--light-color)"/>
+            </svg>
+        </div>
+    </header>
+
+    <div class="content-wrapper">
+        <div class="container">
+
+            <!-- Barra de pesquisa -->
+            <div class="search-bar-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="search-input" class="search-bar" placeholder="Pesquisar raça...">
+            </div>
+
+            <div class="breeds-container" id="breeds-container"></div>
+
+            <h2 class="selected-breed" id="selected-breed">Selecione uma raça</h2>
+
+            <!-- Card de informações da raça -->
+            <div class="breed-info-card" id="breed-info-card" style="display:none;">
+                <div class="breed-info-header">
+                    <span class="breed-info-emoji" id="breed-info-emoji">🐶</span>
+                    <div>
+                        <h3 id="breed-info-name">Nome da Raça</h3>
+                        <p id="breed-info-desc" class="breed-info-desc"></p>
+                    </div>
+                </div>
+                <div class="breed-info-tags" id="breed-info-tags"></div>
+            </div>
+
+            <div class="action-row">
+                <button class="refresh-btn" id="refresh-btn">🔄 Mostrar mais fotos</button>
+                <span class="photo-count" id="photo-count"></span>
+            </div>
+
+            <div class="loading" id="loading" style="display: none;">
+                <div class="loading-dots"><span></span><span></span><span></span></div>
+                Carregando imagens...
+            </div>
+
+            <div class="error-message" id="error-message"></div>
+
+            <!-- Tela de boas-vindas -->
+            <div class="welcome-display" id="welcome-display">
+                <div class="welcome-image">
+                    <div class="welcome-image-inner">
+                        <img src="https://media.giphy.com/media/51Uiuy5QBZNkoF3b2Z/giphy.gif" alt="Cachorro fofo" class="dog-gif">
+                    </div>
+                </div>
+                <h3 class="welcome-title">Galeria Interativa</h3>
+                <p class="welcome-text">Bem-vindo à nossa coleção exclusiva de imagens caninas! Descubra a beleza e diversidade de diferentes raças de cães com apenas um clique.</p>
+                <div class="welcome-instruction">
+                    <span class="arrow">↑</span> Escolha uma raça acima para começar sua aventura!
+                </div>
+                <div class="welcome-features">
+                    <div class="feature">
+                        <span class="feature-icon">🔍</span>
+                        <span class="feature-text">Explore diferentes raças</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🖼️</span>
+                        <span class="feature-text">Visualize fotos em alta qualidade</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">📋</span>
+                        <span class="feature-text">Veja o perfil de cada raça</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery" id="gallery"></div>
+        </div>
+    </div>
+
+    <!-- Modal de foto ampliada -->
+    <div class="modal-overlay" id="modal-overlay">
+        <button class="modal-close" id="modal-close">✕</button>
+        <img class="modal-img" id="modal-img" src="" alt="">
+        <div class="modal-caption" id="modal-caption"></div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">🐾 Paulo_EFFS</div>
+            <p class="footer-text">Especializados em trazer alegria canina para sua vida desde 2025</p>
+            <p>&copy; 2025 - Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
